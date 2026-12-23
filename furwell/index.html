@@ -65,4 +65,24 @@
       height: 1100,
       size: 'stretch',
       minWidth: 300,
-      maxWidth:
+      maxWidth: 1000,
+      minHeight: 400,
+      maxHeight: 1400,
+      showCover: true,
+      mobileScrollSupport: false
+    });
+
+    pageFlip.loadFromImages(images);
+
+    const statusEl = document.getElementById('status');
+    function updateStatus() {
+      statusEl.textContent = `${pageFlip.getCurrentPageIndex() + 1} / ${totalPages}`;
+    }
+    pageFlip.on('flip', updateStatus);
+    pageFlip.on('init', updateStatus);
+
+    document.getElementById('prev').addEventListener('click', () => pageFlip.flipPrev());
+    document.getElementById('next').addEventListener('click', () => pageFlip.flipNext());
+  </script>
+</body>
+</html>
