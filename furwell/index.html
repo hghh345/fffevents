@@ -7,26 +7,27 @@
   <style>
     body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       background: #1a1a1a;
       font-family: system-ui, sans-serif;
       color: #fff;
-      padding: 20px 0;
-      box-sizing: border-box;
+      text-align: center;
     }
+    .wrap {
+      padding: 20px 10px;
+    }
+
+    /* Desktop flipbook */
     #book {
       width: 100%;
       max-width: 1000px;
+      margin: 0 auto;
     }
     .controls {
       margin-top: 20px;
       display: flex;
       gap: 16px;
       align-items: center;
+      justify-content: center;
     }
     .controls button {
       background: #fff;
@@ -40,16 +41,46 @@
     .controls button:hover {
       background: #ddd;
     }
+
+    /* Mobile stacked view */
+    #mobile {
+      display: none;
+    }
+    #mobile img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .hint {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      #book, .controls { display: none; }
+      #mobile { display: block; }
+    }
   </style>
 </head>
 <body>
+  <div class="wrap">
 
-  <div id="book"></div>
+    <!-- Desktop -->
+    <div id="book"></div>
+    <div class="controls">
+      <button id="prev">← Prev</button>
+      <span id="status"></span>
+      <button id="next">Next →</button>
+    </div>
 
-  <div class="controls">
-    <button id="prev">← Prev</button>
-    <span id="status"></span>
-    <button id="next">Next →</button>
+    <!-- Mobile -->
+    <div id="mobile">
+      <p class="hint">Pinch to zoom and scroll to read.</p>
+    </div>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
@@ -60,29 +91,42 @@
       images.push(`page-${String(i).padStart(2, '0')}.png`);
     }
 
-    const pageFlip = new St.PageFlip(document.getElementById('book'), {
-      width: 850,
-      height: 1100,
-      size: 'stretch',
-      minWidth: 300,
-      maxWidth: 1000,
-      minHeight: 400,
-      maxHeight: 1400,
-      showCover: true,
-      mobileScrollSupport: false
-    });
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
-    pageFlip.loadFromImages(images);
+    if (isMobile) {
+      const container = document.getElementById('mobile');
+      images.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Furwell magazine page ${i + 1}`;
+        img.loading = 'lazy';
+        container.appendChild(img);
+      });
+    } else {
+      const pageFlip = new St.PageFlip(document.getElementById('book'), {
+        width: 850,
+        height: 1100,
+        size: 'stretch',
+        minWidth: 300,
+        maxWidth: 1000,
+        minHeight: 400,
+        maxHeight: 1400,
+        showCover: true,
+        mobileScrollSupport: false
+      });
 
-    const statusEl = document.getElementById('status');
-    function updateStatus() {
-      statusEl.textContent = `${pageFlip.getCurrentPageIndex() + 1} / ${totalPages}`;
+      pageFlip.loadFromImages(images);
+
+      const statusEl = document.getElementById('status');
+      function updateStatus() {
+        statusEl.textContent = `${pageFlip.getCurrentPageIndex() + 1} / ${totalPages}`;
+      }
+      pageFlip.on('flip', updateStatus);
+      pageFlip.on('init', updateStatus);
+
+      document.getElementById('prev').addEventListener('click', () => pageFlip.flipPrev());
+      document.getElementById('next').addEventListener('click', () => pageFlip.flipNext());
     }
-    pageFlip.on('flip', updateStatus);
-    pageFlip.on('init', updateStatus);
-
-    document.getElementById('prev').addEventListener('click', () => pageFlip.flipPrev());
-    document.getElementById('next').addEventListener('click', () => pageFlip.flipNext());
   </script>
 </body>
 </html>
