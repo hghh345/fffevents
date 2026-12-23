@@ -7,27 +7,26 @@
   <style>
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       background: #1a1a1a;
       font-family: system-ui, sans-serif;
       color: #fff;
-      text-align: center;
+      padding: 20px 0;
+      box-sizing: border-box;
     }
-    .wrap {
-      padding: 20px 10px;
-    }
-
-    /* Desktop flipbook */
     #book {
       width: 100%;
       max-width: 1000px;
-      margin: 0 auto;
     }
     .controls {
       margin-top: 20px;
       display: flex;
       gap: 16px;
       align-items: center;
-      justify-content: center;
     }
     .controls button {
       background: #fff;
@@ -41,47 +40,23 @@
     .controls button:hover {
       background: #ddd;
     }
-
-    /* Mobile stacked view */
-    #mobile {
-      display: none;
-    }
-    #mobile img {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 0 auto 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-    }
     .hint {
-      font-size: 14px;
+      font-size: 13px;
       color: #aaa;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 768px) {
-      #book, .controls { display: none; }
-      #mobile { display: block; }
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
 
-    <!-- Desktop -->
-    <div id="book"></div>
-    <div class="controls">
-      <button id="prev">← Prev</button>
-      <span id="status"></span>
-      <button id="next">Next →</button>
-    </div>
+  <div id="book"></div>
 
-    <!-- Mobile -->
-    <div id="mobile">
-      <p class="hint">Pinch to zoom and scroll to read.</p>
-    </div>
-
+  <div class="controls">
+    <button id="prev">← Prev</button>
+    <span id="status"></span>
+    <button id="next">Next →</button>
   </div>
+  <p class="hint">Swipe or tap the buttons to turn pages.</p>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
   <script>
@@ -91,42 +66,32 @@
       images.push(`page-${String(i).padStart(2, '0')}.png`);
     }
 
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const pageFlip = new St.PageFlip(document.getElementById('book'), {
+      width: 550,
+      height: 700,
+      size: 'stretch',
+      minWidth: 300,
+      maxWidth: 550,
+      minHeight: 400,
+      maxHeight: 700,
+      showCover: true,
+      usePortrait: true,        // one page at a time on narrow screens
+      mobileScrollSupport: false, // lets swiping turn pages instead of scrolling
+      drawShadow: true,
+      flippingTime: 800
+    });
 
-    if (isMobile) {
-      const container = document.getElementById('mobile');
-      images.forEach((src, i) => {
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = `Furwell magazine page ${i + 1}`;
-        img.loading = 'lazy';
-        container.appendChild(img);
-      });
-    } else {
-      const pageFlip = new St.PageFlip(document.getElementById('book'), {
-        width: 850,
-        height: 1100,
-        size: 'stretch',
-        minWidth: 300,
-        maxWidth: 550,
-        minHeight: 400,
-        maxHeight: 700,
-        showCover: true,
-        mobileScrollSupport: false
-      });
+    pageFlip.loadFromImages(images);
 
-      pageFlip.loadFromImages(images);
-
-      const statusEl = document.getElementById('status');
-      function updateStatus() {
-        statusEl.textContent = `${pageFlip.getCurrentPageIndex() + 1} / ${totalPages}`;
-      }
-      pageFlip.on('flip', updateStatus);
-      pageFlip.on('init', updateStatus);
-
-      document.getElementById('prev').addEventListener('click', () => pageFlip.flipPrev());
-      document.getElementById('next').addEventListener('click', () => pageFlip.flipNext());
+    const statusEl = document.getElementById('status');
+    function updateStatus() {
+      statusEl.textContent = `${pageFlip.getCurrentPageIndex() + 1} / ${totalPages}`;
     }
+    pageFlip.on('flip', updateStatus);
+    pageFlip.on('init', updateStatus);
+
+    document.getElementById('prev').addEventListener('click', () => pageFlip.flipPrev());
+    document.getElementById('next').addEventListener('click', () => pageFlip.flipNext());
   </script>
 </body>
 </html>
