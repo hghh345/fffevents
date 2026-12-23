@@ -1,0 +1,357 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>The Fur Well Issue</title>
+<meta name="claude:search" content="A flip-through vintage fashion magazine for a pre-New Year's Eve party in Lisbon, styled like a 1985 glossy. Turn pages to read the party feature, read a Dear Mink advice question, see the boutique and DJ pages and browse a style inspiration page. Off-white paper, black ink, hot pink and leopard accents.">
+<style>
+:root{--paper:#f5efe2;--ink:#151212;--pink:#e0245e;--tan:#b98a4e;--muted:#6d6259;--rule:#151212;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 30%,#3a2d27,#1a1412 75%);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 0}
+.book{position:relative;width:min(94vw,1040px,calc((100dvh - 150px) * 1.5));aspect-ratio:1.5/1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.stage{position:absolute;inset:0;perspective:2200px}
+.sheet{position:absolute;top:0;height:100%;width:50%;overflow:hidden;background:var(--paper)}
+.sheet.left{left:0;box-shadow:inset -26px 0 30px -28px rgba(0,0,0,.4)}
+.sheet.right{left:50%;box-shadow:inset 26px 0 30px -28px rgba(0,0,0,.4)}
+.stage:not(.desk) .sheet.left{display:none}
+.stage:not(.desk) .sheet.right{width:100%;left:0}
+.leaf{position:absolute;top:0;height:100%;width:50%;transform-style:preserve-3d;z-index:5}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.blank{background:var(--paper)}
+/* Pages are their own containers so type can scale to the page width */
+.page{position:absolute;inset:0;padding:26px 30px 34px;display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;isolation:isolate}
+/* Background layer: a photo if one is set, otherwise a faint leopard rosette pattern */
+.pg-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--img,none),radial-gradient(circle,rgba(185,138,78,.9) 2.5px,transparent 3.5px);background-size:cover,26px 26px;background-position:center;opacity:var(--op,.12)}
+.pg-bg.photo{--op:.22}
+.runhead{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:14px}
+.folio{position:absolute;bottom:12px;font-size:11px;font-weight:700;letter-spacing:.1em}
+.page.l .folio{left:30px}.page.r .folio{right:30px}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:900;margin:0;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(52px,8vw,104px);letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,58px)}
+p{margin:0 0 .8em;font-size:13px;line-height:1.55}
+.label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--pink)}
+.dropcap::first-letter{font-family:"Playfair Display",Georgia,serif;font-weight:900;float:left;font-size:64px;line-height:.8;padding:6px 8px 0 0;color:var(--pink)}
+.pull{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);line-height:1.2;border-top:3px solid var(--pink);border-bottom:1px solid var(--rule);padding:10px 0;margin:14px 0}
+.pink{color:var(--pink)}
+.small{font-size:10px;color:var(--muted);margin-top:8px}
+/* Cover: masthead sized to the page width, image in the middle */
+.cover{background:var(--ink);color:var(--paper);padding:0}
+.cover .inner{position:relative;z-index:1;height:100%;padding:26px 28px 30px;display:flex;flex-direction:column}
+.cover .top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--paper);padding-bottom:6px}
+.cover .mast{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:17cqi;line-height:.9;letter-spacing:-.01em;color:var(--pink);text-shadow:3px 3px 0 var(--paper);white-space:nowrap;margin:14px 0 12px;text-align:center}
+.cover .cover-img{flex:1;min-height:0;margin:4px 0 12px;display:flex}
+.cover .lines{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(14px,4.4cqi,20px);line-height:1.2;text-align:center}
+/* Image placeholder used across the issue */
+.bigph{flex:1;min-height:0;width:100%;background:linear-gradient(150deg,#3a2517,#b98a4e 60%,#151212);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:12px}
+.cover .bigph{border-color:var(--paper)}
+/* Contents */
+.toc{list-style:none;padding:0;margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(16px,2vw,21px)}
+.toc li{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px dotted var(--rule)}
+.toc li span:last-child{margin-left:auto;font-family:Archivo,sans-serif;font-size:12px;font-weight:700}
+.toc button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
+.toc button:hover{color:var(--pink)}
+button.go{all:unset;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:var(--ink);color:var(--paper);padding:9px 14px;display:inline-block}
+button.go:hover{background:var(--pink)}
+button:focus-visible,.toc button:focus-visible,.nav button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+/* Fur panel */
+.fur-cover{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(135deg,#8a5a2b 0 12px,#b98a4e 12px 22px,#4a2b16 22px 30px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .9s ease}
+.fur-cover.shed{transform:translateY(-102%)}
+.fur-cover span{background:var(--paper);color:var(--ink);padding:4px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.fur-wrap{position:relative;flex:1;overflow:hidden;margin-top:10px;border:1px solid var(--rule);padding:14px}
+/* Timeline */
+.tl{display:grid;gap:12px;margin:10px 0}
+.tl div{border-left:3px solid var(--pink);padding-left:10px}
+.tl b{font-family:"Playfair Display",Georgia,serif;font-size:22px;display:block;line-height:1}
+/* Mink */
+.mink{display:grid;grid-template-columns:38% 1fr;gap:14px;flex:1;min-height:0;margin-top:10px}
+.portrait{background:linear-gradient(160deg,#3a2517,#151212);color:var(--paper);padding:12px;display:flex;align-items:flex-end;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;line-height:1.2}
+.qa{border-left:4px solid var(--pink);background:rgba(255,250,240,.9);padding:12px 14px}
+.qa .q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px;line-height:1.2;margin-bottom:10px}
+.qa p{font-size:14px}
+/* Frames */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-height:0;margin-top:8px}
+.council-grid{grid-template-columns:1fr 1fr}
+.frame{margin:0;display:flex;flex-direction:column;min-height:0}
+.frame .img{flex:1;min-height:0;background:linear-gradient(150deg,#3a2517,#b98a4e 60%,#151212);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:10px;text-align:center;padding:6px;letter-spacing:.06em;text-transform:uppercase}
+.frame figcaption{font-size:10px;margin-top:3px;font-weight:700;letter-spacing:.04em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;margin-top:10px}
+.split>div{display:flex;flex-direction:column;min-height:0}
+/* Back */
+.back{background:var(--pink);color:var(--paper);text-align:center;justify-content:center;align-items:center}
+.back h1{color:var(--paper);font-size:clamp(50px,9vw,110px);text-shadow:4px 4px 0 var(--ink)}
+.back .addr{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-style:italic;margin:10px 0}
+.colophon{font-size:10px;letter-spacing:.06em;margin-top:18px;opacity:.9}
+/* Nav */
+.nav{position:absolute;left:0;right:0;bottom:-44px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--paper);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.nav button{all:unset;cursor:pointer;border:1px solid var(--paper);padding:6px 12px;font-weight:700}
+.nav button:hover{background:var(--paper);color:var(--ink)}
+.nav button:disabled{opacity:.3;cursor:default;background:none;color:var(--paper)}
+@media (max-width:719px){
+  .book{width:min(calc(100vw - 32px),calc((100dvh - 170px) * .72));aspect-ratio:.72/1}
+  .page{padding:18px 18px 28px}
+  p{font-size:12px}
+  .mink{grid-template-columns:1fr}
+  .portrait{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .council-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .folio{display:none}
+}
+</style>
+
+<div class="book" id="book">
+  <div class="stage" id="stage">
+    <div class="sheet left" id="L"></div>
+    <div class="sheet right" id="R"></div>
+  </div>
+  <div class="nav" id="nav">
+    <button type="button" id="prev" aria-label="Previous page">Back</button>
+    <span id="pos"></span>
+    <button type="button" id="next" aria-label="Next page">Turn</button>
+  </div>
+</div>
+
+<script>
+// Background photos for each page, by page number. Paste a link to a photo you have rights to use, e.g. "https://…/photo.jpg".
+// Leave "" to show the leopard rosette pattern instead.
+const BG = { 0:"", 1:"", 2:"", 3:"", 4:"", 5:"", 6:"", 7:"", 8:"", 9:"", 10:"", 11:"" };
+
+// Content. Madame Mink is fictional.
+const MINK_Q = "My mother says leopard is not a neutral. Is she right?";
+const MINK_A = "She is right, and that is exactly why it works. Leopard is the neutral for people who have stopped apologising.";
+// Style inspo: set src to a photo file or URL you have rights to use. Leave "" for a placeholder.
+const INSPO = [
+  { src: "", caption: "Fit of the week" },
+  { src: "", caption: "Leopard on the way in" },
+  { src: "", caption: "Gold and champagne" },
+  { src: "", caption: "Oversized collar" },
+  { src: "", caption: "Night out, decade mix" },
+  { src: "", caption: "The entrance" }
+];
+
+// Spreads: flat page indexes shown together. null = blank page.
+const SPREADS = [[11,0],[1,2],[3,4],[5,6],[7,8],[9,10]];
+const LAST = 10;
+
+const F = [];
+// 0 front cover
+F[0] = `<div class="page cover"><div class="inner">
+  <div class="top"><span>Winter Special</span><span>Vol. 2026</span></div>
+  <div class="mast">FUR WELL</div>
+  <div class="cover-img"><div class="bigph">Cover photo placeholder</div></div>
+  <div class="lines">Shed your old skin.<br>Something old, something new.<br>Shake your cu.</div>
+</div></div>`;
+// 11 inside front cover (the white page)
+F[11] = `<div class="page l"><div class="runhead"><span>The Fur Well Issue</span><span>Inside front cover</span></div>
+  <div class="bigph">Image placeholder: inside cover</div>
+  <p class="small">Issue credits and photo credits go here.</p>
+  <span class="folio">i</span></div>`;
+// 1 contents
+F[1] = `<div class="page l"><div class="runhead"><span>The Fur Well Issue</span><span>Contents</span></div>
+  <p class="label">In this issue</p>
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><button type="button" data-go="2">The Party</button><span>p. 2</span></li>
+    <li><button type="button" data-go="3">The Night</button><span>p. 3</span></li>
+    <li><button type="button" data-go="4">Dear Mink</button><span>p. 4</span></li>
+    <li><button type="button" data-go="5">The Fur Council</button><span>p. 5</span></li>
+    <li><button type="button" data-go="6">Style Inspo</button><span>p. 6</span></li>
+    <li><button type="button" data-go="7">What is WeDoStyle Boutique?</button><span>p. 7</span></li>
+    <li><button type="button" data-go="8">Who is Lil Bukkake?</button><span>p. 8</span></li>
+    <li><button type="button" data-go="9">Come find us</button><span>p. 9</span></li>
+  </ol>
+  <span class="folio">1</span></div>`;
+// 2 party feature
+F[2] = `<div class="page r"><div class="runhead"><span>The Fur Well Issue</span><span>The Party</span></div>
+  <p class="label">Feature</p>
+  <h2>Take out that fur.</h2>
+  <p class="pull">What if we brought the most fabulous people of Lisbon together, dressed in their finest furs and animal prints?</p>
+  <div class="fur-wrap">
+    <div class="fur-cover"><span>Shed your skin</span><button type="button" class="go" data-shed>Peel it back</button></div>
+    <p class="dropcap">Take out that fur that has been sitting in the back of your closet for the past three years and put it on to say Fur Well to 2026. This is a chance to shed our old skins, celebrate all that we have conquered this year, and get a bit wild about the people we are becoming.</p>
+  </div>
+  <span class="folio">2</span></div>`;
+// 3 the night
+F[3] = `<div class="page l"><div class="runhead"><span>The Fur Well Issue</span><span>The Night</span></div>
+  <p class="label">Pre-NYE soirée</p>
+  <h2>30 December</h2>
+  <div class="tl">
+    <div><b>19h</b>Doors open at WeDoStyle Boutique.</div>
+    <div><b>DJ</b>Lil Bukkake takes us through the decades. Something old, something new, something to make you shake your cu.</div>
+    <div><b>Late</b>The party goes on until late.</div>
+  </div>
+  <p><b>Free entry.</b> Prize for best dressed.</p>
+  <p>Address: <span>[WeDoStyle Boutique address to add]</span></p>
+  <span class="folio">3</span></div>`;
+// 4 dear mink, one question
+F[4] = `<div class="page r"><div class="runhead"><span>The Fur Well Issue</span><span>Dear Mink</span></div>
+  <p class="label">The advice column</p>
+  <h2>Dear Mink</h2>
+  <div class="mink">
+    <div class="portrait">Madame Mink, Style Editor (fictional)</div>
+    <div class="qa">
+      <p class="q">${MINK_Q}</p>
+      <p>${MINK_A}</p>
+    </div>
+  </div>
+  <p class="small">Madame Mink is a fictional columnist. Replies are for entertainment.</p>
+  <span class="folio">4</span></div>`;
+// 5 council, image placeholders only
+F[5] = `<div class="page l"><div class="runhead"><span>The Fur Well Issue</span><span>The Fur Council</span></div>
+  <p class="label">Photo features</p>
+  <h2>The Fur Council</h2>
+  <div class="grid council-grid">
+    ${[1,2,3,4].map(n=>`<figure class="frame"><div class="img">Image placeholder ${n}</div><figcaption>Photo to add</figcaption></figure>`).join("")}
+  </div>
+  <span class="folio">5</span></div>`;
+// 6 style inspo
+F[6] = `<div class="page r"><div class="runhead"><span>The Fur Well Issue</span><span>Style Inspo</span></div>
+  <p class="label">Moodboard</p>
+  <h2>Style Inspo</h2>
+  <div class="grid">${INSPO.map(it=> it.src
+      ? `<figure class="frame"><img src="${it.src}" alt="${it.caption}" style="flex:1;min-height:0;width:100%;object-fit:cover;border:1px solid var(--rule)"><figcaption>${it.caption}</figcaption></figure>`
+      : `<figure class="frame"><div class="img">Add a photo</div><figcaption>${it.caption}</figcaption></figure>`).join("")}</div>
+  <span class="folio">6</span></div>`;
+// 7 what is WeDoStyle Boutique
+F[7] = `<div class="page l"><div class="runhead"><span>The Fur Well Issue</span><span>The Boutique</span></div>
+  <p class="label">The venue</p>
+  <h2>What is WeDoStyle Boutique?</h2>
+  <div class="split">
+    <div><div class="bigph">Image placeholder: boutique</div></div>
+    <div><p>[About WeDoStyle Boutique to add]</p><p class="small">Address: [to add]</p></div>
+  </div>
+  <span class="folio">7</span></div>`;
+// 8 who is lil bukkake
+F[8] = `<div class="page r"><div class="runhead"><span>The Fur Well Issue</span><span>The DJ</span></div>
+  <p class="label">The DJ</p>
+  <h2>Who is Lil Bukkake?</h2>
+  <div class="split">
+    <div><div class="bigph">Image placeholder: Lil Bukkake</div></div>
+    <div><p>[Short bio to add]</p><p class="small">Set: through the decades, from 19h.</p></div>
+  </div>
+  <span class="folio">8</span></div>`;
+// 9 come find us
+F[9] = `<div class="page l"><div class="runhead"><span>The Fur Well Issue</span><span>Come find us</span></div>
+  <p class="label">Where and when</p>
+  <h2>Come find us</h2>
+  <p class="pink serif" style="font-size:26px;font-style:italic">30 December, 19h to late</p>
+  <p>WeDoStyle Boutique</p>
+  <p>[Address to add]</p>
+  <p>Free entry. Dress as if the closet has been waiting for you.</p>
+  <span class="folio">9</span></div>`;
+// 10 back cover
+F[10] = `<div class="page back r"><h1>FUR WELL</h1>
+  <p class="addr">to 2026, in style.</p>
+  <p class="colophon">A fictional magazine for one night only.<br>Madame Mink is invented.</p></div>`;
+
+// Add the background layer to each page
+for (const i of Object.keys(F)) {
+  const src = BG[i];
+  const layer = src ? `<div class="pg-bg photo" style="--img:url('${src}')"></div>` : `<div class="pg-bg"></div>`;
+  F[i] = F[i].replace(/^(<div class="page[^"]*">)/, `$1${layer}`);
+}
+
+const L = document.getElementById("L"), R = document.getElementById("R");
+const stage = document.getElementById("stage");
+const posEl = document.getElementById("pos"), prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
+const desk = matchMedia("(min-width: 720px)");
+let cur = 0, busy = false, shedDone = false;
+const spreadOf = i => (i === 0 || i === 11) ? 0 : Math.ceil(i / 2);
+const blankHTML = '<div class="blank"></div>';
+const pageHTML = i => i == null ? blankHTML : F[i];
+
+function render(){
+  stage.classList.toggle("desk", desk.matches);
+  if (desk.matches) {
+    const k = spreadOf(cur);
+    L.innerHTML = pageHTML(SPREADS[k][0]);
+    R.innerHTML = pageHTML(SPREADS[k][1]);
+    prevBtn.disabled = k === 0; nextBtn.disabled = k === SPREADS.length - 1;
+    posEl.textContent = k === 0 ? "Front cover" : `Pages ${SPREADS[k][0]} – ${SPREADS[k][1]} of ${LAST}`;
+  } else {
+    L.innerHTML = "";
+    R.innerHTML = pageHTML(cur);
+    prevBtn.disabled = cur === 0; nextBtn.disabled = cur === LAST;
+    posEl.textContent = cur === 0 ? "Front cover" : `Page ${cur} of ${LAST}`;
+  }
+  if (shedDone) document.querySelectorAll(".fur-cover").forEach(el => el.classList.add("shed"));
+}
+function makeLeaf(dir, front, back){
+  const leaf = document.createElement("div");
+  leaf.className = "leaf";
+  leaf.style.left = dir > 0 ? "50%" : "0";
+  leaf.style.transformOrigin = dir > 0 ? "left center" : "right center";
+  const f = document.createElement("div"); f.className = "face front"; f.innerHTML = front;
+  const b = document.createElement("div"); b.className = "face back"; b.innerHTML = back;
+  leaf.append(f, b);
+  stage.appendChild(leaf);
+  return leaf;
+}
+// target: flat page index to show. Desktop shows its whole spread.
+function turnTo(target, dir){
+  if (busy || target == null) return;
+  if (desk.matches && spreadOf(target) === spreadOf(cur)) return;
+  busy = true;
+  if (desk.matches) {
+    const to = spreadOf(target);
+    if (dir > 0) {
+      const leaf = makeLeaf(1, R.innerHTML, pageHTML(SPREADS[to][0]));
+      R.innerHTML = pageHTML(SPREADS[to][1]);
+      leaf.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-180deg)"}],{duration:750,easing:"ease-in-out",fill:"forwards"}).onfinish = () => {
+        cur = SPREADS[to][1]; render(); leaf.remove(); busy = false;
+      };
+    } else {
+      const leaf = makeLeaf(-1, L.innerHTML, pageHTML(SPREADS[to][1]));
+      L.innerHTML = pageHTML(SPREADS[to][0]);
+      leaf.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(180deg)"}],{duration:750,easing:"ease-in-out",fill:"forwards"}).onfinish = () => {
+        cur = SPREADS[to][1]; render(); leaf.remove(); busy = false;
+      };
+    }
+  } else {
+    cur = target; render();
+    R.animate([{opacity:0,transform:`translateX(${dir>0?24:-24}px)`},{opacity:1,transform:"none"}],{duration:320,easing:"ease-out"});
+    busy = false;
+  }
+}
+function go(dir){
+  if (desk.matches) {
+    const k = spreadOf(cur) + dir;
+    if (k < 0 || k >= SPREADS.length) return;
+    turnTo(SPREADS[k][1], dir);
+  } else {
+    const t = cur + dir;
+    if (t < 0 || t > LAST) return;
+    turnTo(t, dir);
+  }
+}
+function jumpTo(i){
+  if (i === cur) return;
+  turnTo(i, i > cur ? 1 : -1);
+}
+prevBtn.addEventListener("click", () => go(-1));
+nextBtn.addEventListener("click", () => go(1));
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+let sx = null;
+stage.addEventListener("pointerdown", e => { sx = e.clientX; });
+stage.addEventListener("pointerup", e => {
+  if (sx == null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+});
+stage.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g) { jumpTo(+g.dataset.go); return; }
+  if (e.target.closest("[data-shed]")) {
+    shedDone = true;
+    document.querySelectorAll(".fur-cover").forEach(el => el.classList.add("shed"));
+  }
+});
+desk.addEventListener("change", render);
+render();
+</script>
+
+</body></html>
